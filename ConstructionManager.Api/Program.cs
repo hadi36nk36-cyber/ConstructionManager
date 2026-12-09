@@ -166,7 +166,22 @@ namespace ConstructionManager.Api
                 app.MapOpenApi();
                 app.MapScalarApiReference();
             }
-
+            if (!app.Environment.IsDevelopment())
+            {
+                var url = "https://localhost:7000/scalar";
+                try
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = url,
+                        UseShellExecute = true
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Could not open browser: {ex.Message}");
+                }
+            }
             app.UseHttpsRedirection();
 
             app.UseAuthentication();
