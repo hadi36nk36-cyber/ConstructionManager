@@ -135,20 +135,7 @@ namespace ConstructionManager.Api
                     opt.QueueLimit = 0;
                 });
             });
-			builder.Services.AddCors(options =>
-			{
-				options.AddPolicy("SecureFrontend", policy =>
-				{
-					policy.WithOrigins(
-						"http://localhost:8000",   
-						"http://127.0.0.1:8000",
-						"http://192.168.1.50:8000",
-						"https://your-frontend-domain.com"
-					)
-					.AllowAnyHeader()
-					.AllowAnyMethod();
-				});
-			});
+
             var app = builder.Build();
 
             // 11. Middleware Pipeline
@@ -181,7 +168,6 @@ namespace ConstructionManager.Api
             }
 
             app.UseHttpsRedirection();
-            app.UseCors("SecureFrontend");
 
             app.UseAuthentication();
             app.UseAuthorization();
